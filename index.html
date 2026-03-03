@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROTECT YOU</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <span>AI Detector Pro</span>
+            </div>
+            <button class="theme-toggle" id="themeToggle">
+                <i class="fas fa-moon"></i>
+            </button>
+        </header>
+
+        <!-- Features -->
+        <div class="features">
+            <div class="feature">
+                <i class="fas fa-bolt"></i>
+                <h4>Instant Analysis</h4>
+                <p>Get results in seconds with our advanced deep learning models</p>
+            </div>
+            <div class="feature">
+                <i class="fas fa-shield-alt"></i>
+                <h4>High Accuracy</h4>
+                <p>Detects 99% of AI-generated images including deepfakes</p>
+            </div>
+            <div class="feature">
+                <i class="fas fa-lock"></i>
+                <h4>Secure & Private</h4>
+                <p>Images are processed locally and never stored on servers</p>
+            </div>
+        </div>
+
+        <!-- Main Grid -->
+        <div class="main-grid">
+            <!-- Left Column -->
+            <div class="content-area">
+                <!-- Upload Zone -->
+                <div class="upload-zone" id="uploadZone">
+                    <div class="upload-content" id="uploadContent">
+                        <div class="upload-icon">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                        </div>
+                        <div class="upload-text">
+                            <h3>Upload an image</h3>
+                            <p>Drag and drop or click to browse (JPG, PNG, WEBP)</p>
+                        </div>
+                        <label for="fileInput" class="browse-btn">Browse Files</label>
+                        <input type="file" id="fileInput" accept="image/*" hidden>
+                    </div>
+
+                    <!-- Preview Container -->
+                    <div class="preview-container" id="previewContainer">
+                        <img src="" alt="Preview" class="preview-image" id="previewImage">
+                        <button class="remove-btn" id="removeBtn">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Analyze Button -->
+                <button class="analyze-btn" id="analyzeBtn" disabled>
+                    <span class="spinner"><i class="fas fa-spinner"></i></span>
+                    <span class="btn-text"><i class="fas fa-search"></i> Detect Now</span>
+                </button>
+
+                <!-- Results Card -->
+                <div class="result-card" id="resultCard">
+                    <div class="result-header" id="resultHeader">
+                        <div class="result-badge">
+                            <div class="result-icon">
+                                <i class="fas fa-exclamation-triangle" id="resultIcon"></i>
+                            </div>
+                            <div>
+                                <h2 id="resultTitle">AI Generated</h2>
+                                <p class="score-label">Detection Result</p>
+                            </div>
+                        </div>
+                        <div class="confidence-score">
+                            <span class="score-number" id="confidenceScore">0%</span>
+                            <p class="score-label">Confidence</p>
+                        </div>
+                    </div>
+                    <div class="result-body">
+                        <div class="progress-labels">
+                            <span>Original</span>
+                            <span>AI Generated</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                        <div class="result-details">
+                            <div class="detail-item">
+                                <span class="detail-label">File Size</span>
+                                <span class="detail-value" id="fileSize">-</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">File Type</span>
+                                <span class="detail-value" id="fileType">-</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Analysis Time</span>
+                                <span class="detail-value" id="analysisTime">-</span>
+                            </div>
+                        </div>
+                        <div class="info-box">
+                            <i class="fas fa-info-circle"></i>
+                            <p>This analysis is based on pixel patterns, noise inconsistencies, and metadata artifacts commonly found in AI-generated images.</p>
+                        </div>
+                        <button class="reset-btn" id="resetBtn">
+                            <i class="fas fa-redo"></i> Analyze Another Image
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column - History -->
+            <div class="sidebar">
+                <h3><i class="fas fa-history"></i> Recent Analysis</h3>
+                <div class="history-list" id="historyList">
+                    <div class="empty-history">
+                        <i class="fas fa-inbox"></i>
+                        <p>No recent analysis</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="first.js"></script>
+</body>
+</html>
